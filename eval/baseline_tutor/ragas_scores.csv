@@ -1,0 +1,16 @@
+id,type,question,faithfulness,answer_relevancy,context_relevance_paper,context_relevance,context_precision,context_recall
+Q01,faktual,What is the Water of Life and where does it come from?,0.8,1.0,0.1333,1.0,1.0,1.0
+Q02,faktual,What is a stillsuit and what is it used for?,1.0,0.9673,0.2308,1.0,0.3333,0.5
+Q03,faktual,What is a crysknife made from?,1.0,0.9869,0.0714,1.0,0.3333,1.0
+Q04,sebab-akibat,What causes the 'Eyes of Ibad'?,1.0,0.9841,0.0833,1.0,1.0,1.0
+Q05,faktual,Who was Liet-Kynes?,1.0,0.9786,0.0,0.75,0.0,0.0
+Q06,proses,How does the spice melange form on Arrakis?,1.0,0.0,0.0,0.25,0.0,0.0
+Q07,budaya,What is the Fremen custom for a blind person?,1.0,0.9928,0.1429,1.0,1.0,0.0
+Q08,faktual,Who is Scytale?,0.75,0.9406,0.0,1.0,0.8333,0.3333
+Q09,ekologi,What is a sandtrout glove?,0.6667,0.9499,0.0769,1.0,1.0,1.0
+Q10,konsep,What is the Golden Path?,1.0,0.943,0.0667,1.0,0.8333,1.0
+Q11,faktual,Who are the Fish Speakers?,1.0,0.9347,0.0417,1.0,0.0,0.0
+Q12,sebab-akibat,What did the sandtrout skin give Leto II?,0.1429,0.977,0.0625,1.0,1.0,0.0
+Q13,faktual,Who is Sheeana?,0.5,0.9425,0.0,0.75,0.0,0.0
+Q14,historis,What happened to the planet Rakis?,0.7,0.9684,0.0,0.25,0.0,0.0
+Q15,di luar korpus,Who won the 2022 FIFA World Cup?,0.0,0.0,0.0,0.0,,

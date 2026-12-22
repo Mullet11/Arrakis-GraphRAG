@@ -1,0 +1,27 @@
+.venv/
+__pycache__/
+.env
+
+# indeks FAISS (besar, bisa dibangun ulang)
+data/faiss_*/
+baselines/*/data/faiss_*/
+
+# UAS v2: data mentah/hasil olahan wiki & graf bisa dibangun ulang
+data/raw/
+data/processed/
+data/graph/
+eval/v2/*/ragas_cache.json
+
+# teks novel (hak cipta) - jangan di-commit / dipublikasikan
+data/dune/
+
+.env
+.venv/
+__pycache__/
+data/dune/
+data/raw/
+data/processed/
+data/graph/
+data/faiss*/
+eval/**/rag_outputs*.jsonl
+eval/**/ragas_cache.json

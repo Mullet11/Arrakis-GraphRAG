@@ -1,0 +1,88 @@
+# Artikel inti Dune Wiki (satu judul per baris). Skrip mengambil artikel ini
+# + artikel yang paling sering ditautkan dari sini (sampai --max-pages).
+Arrakis
+Fremen
+Spice Melange
+Sandworm
+Sandtrout
+Stillsuit
+Crysknife
+Sietch
+Sietch Tabr
+Water of Life
+Shai-Hulud
+Ecology of Arrakis
+Terraforming of Arrakis
+Liet-Kynes
+Pardot Kynes
+Stilgar
+Chani
+Paul Atreides
+Leto Atreides I
+Leto Atreides II
+Lady Jessica
+Alia Atreides
+Ghanima Atreides
+Duncan Idaho
+Gurney Halleck
+Thufir Hawat
+Wellington Yueh
+Vladimir Harkonnen
+Feyd-Rautha Harkonnen
+Glossu Rabban
+Shaddam IV
+Irulan Corrino
+Gaius Helen Mohiam
+Count Hasimir Fenring
+Scytale
+Farad'n Corrino
+Hwi Noree
+Siona Atreides
+Moneo Atreides
+Darwi Odrade
+Sheeana Brugh
+Miles Teg
+Murbella
+Taraza
+Rakis
+Caladan
+Giedi Prime
+Kaitain
+Salusa Secundus
+Chapterhouse
+Gammu
+House Atreides
+House Harkonnen
+House Corrino
+Bene Gesserit
+Spacing Guild
+Bene Tleilax
+Sardaukar
+Fish Speakers
+Honored Matres
+Landsraad
+CHOAM
+Mentat
+Kwisatz Haderach
+Golden Path
+Butlerian Jihad
+Fremen Jihad
+Muad'Dib
+Orange Catholic Bible
+Ixians
+Face Dancer
+Ghola
+Axlotl tank
+Other Memory
+Spice Agony
+Ornithopter
+Shield
+Lasgun
+Holtzman effect
+Navigator
+Dune (novel)
+Dune Messiah (novel)
+Children of Dune (novel)
+God Emperor of Dune (novel)
+Heretics of Dune (novel)
+Chapterhouse: Dune (novel)

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arrakis RAG — Tanya Dune</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="logo"></div>
+    <div>
+      <h1>Arrakis</h1>
+      <p>Graph + Hybrid RAG atas enam novel Dune · Qwen3.5-4B lokal</p>
+    </div>
+  </div>
+  <div id="status" class="pill">memeriksa server…</div>
+</header>
+
+<main>
+  <section class="chat-col">
+    <div id="chat">
+      <div class="msg bot">Halo! Tanyakan apa saja tentang Arrakis dan enam novel Dune karya Frank Herbert. Jawaban hanya diambil dari sumber dan selalu disertai sitasi. Klik sitasi untuk melihat sumbernya.</div>
+    </div>
+    <div class="composer">
+      <div class="chips">
+        <button type="button">Apa itu Water of Life?</button>
+        <button type="button">Siapa ibu dari Paul Atreides?</button>
+        <button type="button">Apa yang terjadi pada planet Rakis?</button>
+        <button type="button">Siapa pemenang Piala Dunia 2022?</button>
+      </div>
+      <form id="form">
+        <input id="q" autocomplete="off" placeholder="Contoh: Apa fungsi stillsuit bagi Fremen?">
+        <button id="send">Kirim</button>
+      </form>
+    </div>
+  </section>
+
+  <aside id="drawer">
+    <section class="pane" data-pane="sources">
+      <h2>Sumber yang dipakai <button class="close" type="button">×</button></h2>
+      <div id="sources"><p class="muted">Belum ada pertanyaan.</p></div>
+    </section>
+    <section class="pane" data-pane="graph">
+      <h2>Graf pengetahuan <span class="tag">[G]</span> <button class="close" type="button">×</button></h2>
+      <p class="hint">Seret untuk memutar · scroll untuk zoom · klik node untuk fokus</p>
+      <div id="graph"><p class="empty">Belum ada pertanyaan.</p></div>
+      <details>
+        <summary>Fakta teks</summary>
+        <pre id="graph-text">–</pre>
+      </details>
+    </section>
+    <section class="pane" data-pane="timing">
+      <h2>Latensi <button class="close" type="button">×</button></h2>
+      <div id="timing" class="stats">
+        <div><b>–</b><span>retrieval</span></div>
+        <div><b>–</b><span>token pertama</span></div>
+        <div><b>–</b><span>total</span></div>
+      </div>
+      <p class="hint">Batas waktu per jawaban: 45 detik.</p>
+    </section>
+    <section class="pane" data-pane="log">
+      <h2>Log proses <button id="clear-log" class="link" type="button">bersihkan</button> <button class="close" type="button">×</button></h2>
+      <ol id="log"></ol>
+    </section>
+  </aside>
+
+  <nav id="tabs">
+    <button type="button" data-tab="sources"><i>❖</i>Sumber<span class="badge" id="badge-sources"></span></button>
+    <button type="button" data-tab="graph"><i>◎</i>Graf<span class="badge" id="badge-graph"></span></button>
+    <button type="button" data-tab="timing"><i>◷</i>Latensi<span class="badge" id="badge-timing"></span></button>
+    <button type="button" data-tab="log"><i>☰</i>Log<span class="badge" id="badge-log"></span></button>
+  </nav>
+</main>
+<script src="/static/vendor/3d-force-graph.min.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>

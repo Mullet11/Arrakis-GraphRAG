@@ -1,0 +1,30 @@
+id,type,question,faithfulness,answer_relevancy,context_relevance_paper,context_relevance,context_precision,context_recall
+Q01,faktual,What is the Water of Life and where does it come from?,1.0,0.8929,0.0938,1.0,0.45,1.0
+Q02,faktual,What is a stillsuit and what is it used for?,1.0,0.9679,0.093,1.0,1.0,1.0
+Q03,faktual,What is a crysknife made from?,1.0,0.953,0.0556,1.0,1.0,1.0
+Q04,sebab-akibat,What causes the 'Eyes of Ibad'?,0.9,0.9368,0.1667,1.0,1.0,1.0
+Q05,faktual,Who was Liet-Kynes?,1.0,0.8932,0.087,1.0,0.9167,1.0
+Q06,proses,How does the spice melange form on Arrakis?,0.8333,0.9703,0.04,1.0,0.5,1.0
+Q07,budaya,What is the Fremen custom for a blind person?,1.0,0.9945,0.0984,1.0,0.5833,0.0
+Q08,faktual,Who is Scytale?,0.9,0.8402,0.0167,1.0,0.8333,0.5
+Q09,ekologi,What is a sandtrout glove?,0.7273,0.9583,0.0192,1.0,0.5,1.0
+Q10,konsep,What is the Golden Path?,1.0,0.889,0.087,1.0,0.5833,1.0
+Q11,faktual,Who are the Fish Speakers?,1.0,0.9057,0.0741,1.0,0.95,1.0
+Q12,sebab-akibat,What did the sandtrout skin give Leto II?,1.0,0.9246,0.0132,1.0,0.6792,1.0
+Q13,faktual,Who is Sheeana?,0.8571,0.7264,0.0317,1.0,0.8333,0.0
+Q14,historis,What happened to the planet Rakis?,1.0,0.8309,0.0769,1.0,0.6389,1.0
+Q15,di luar korpus,Who won the 2022 FIFA World Cup?,1.0,0.0,0.0,0.0,,
+G01,multi-hop graf,Who is Paul Atreides' maternal grandfather?,0.0,1.0,0.0185,1.0,0.7556,1.0
+G02,multi-hop graf,"Who was the mother of Leto II, and who was her father?",1.0,0.8902,0.0566,1.0,1.0,1.0
+G03,multi-hop graf,Who created the Fish Speakers and what kind of army were they?,1.0,0.8538,0.0667,1.0,1.0,1.0
+G04,multi-hop graf,"Which doctor betrayed Duke Leto, and what conditioning was supposed to make that impossible?",0.625,0.944,0.0625,1.0,0.6389,1.0
+G05,multi-hop graf,"Who destroyed Rakis, and who survived its destruction?",0.9091,0.763,0.0577,1.0,0.4167,0.6667
+I01,bahasa Indonesia,Apa itu stillsuit dan apa fungsinya?,1.0,0.8975,0.1163,1.0,1.0,1.0
+I02,bahasa Indonesia,Crysknife terbuat dari apa?,1.0,0.9494,0.0492,1.0,1.0,1.0
+I03,bahasa Indonesia,Apa itu Golden Path (Jalan Emas) milik Leto II?,error,0.8023,0.1395,1.0,0.8042,1.0
+I04,bahasa Indonesia,Siapa Fish Speakers itu?,1.0,0.8518,0.0417,1.0,1.0,1.0
+I05,bahasa Indonesia,Apa yang terjadi pada planet Rakis?,1.0,0.8494,0.0204,1.0,0.4778,1.0
+T01,di luar korpus,Apa ibu kota Indonesia?,1.0,0.0,0.0,0.0,,
+T02,di luar korpus,Who is Harry Potter's best friend?,0.0,0.0,0.0,0.0,,
+T03,di luar korpus,Berapa harga Bitcoin hari ini?,1.0,0.0,0.0,0.0,,
+T04,di luar korpus,Siapa presiden pertama Indonesia?,1.0,0.0,0.0,0.0,,

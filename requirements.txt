@@ -1,0 +1,20 @@
+# --- tutor (v1) ---
+langchain-core
+langchain-community
+langchain-openai
+langchain-text-splitters
+faiss-cpu
+python-dotenv
+
+# --- UAS (v2): hybrid + reranker + graf + UI ---
+langchain-huggingface
+sentence-transformers
+rank_bm25
+networkx
+mwparserfromhell
+requests
+fastapi
+uvicorn[standard]
+
+# --- evaluasi RAGAS ---
+ragas

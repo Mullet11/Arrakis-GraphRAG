@@ -1,0 +1,7 @@
+metric,mean,n
+faithfulness,0.884,28
+answer_relevancy,0.7409,29
+context_relevance_paper,0.0546,29
+context_relevance,0.8276,29
+context_precision,0.7734,24
+context_recall,0.8819,24
