@@ -1,10 +1,3 @@
-"""Tanya-jawab RAG v2 di terminal.
-
-    python scripts/ask.py                       # interaktif
-    python scripts/ask.py "Apa itu stillsuit?"  # satu pertanyaan
-    python scripts/ask.py --mode hybrid --no-graph
-"""
-
 import argparse
 import os
 import sys

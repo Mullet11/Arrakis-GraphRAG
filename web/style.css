@@ -46,6 +46,7 @@ main { flex: 1; min-height: 0; display: flex; }
 .cite:hover { background: var(--spice); color: #1b0f05; }
 .cite.g { color: var(--blue); background: #5b8def22; }
 .cite.g:hover { background: var(--blue); color: #0e1117; }
+.cite.bad, .cite.bad:hover { color: var(--danger); background: #241718; text-decoration: line-through; cursor: help; }
 
 .composer { padding: 12px 24px 18px; border-top: 1px solid var(--line); }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }

@@ -28,8 +28,9 @@ app/document_loader.py   v1: chunk 500/50 (tutor) | v2: chunk sadar struktur nov
 app/vector_store.py      v1: FAISS + embedding server | v2: FAISS + BGE-M3
 app/retriever.py         vector, hybrid (BM25 + FAISS, RRF), rerank (hybrid + cross-encoder)
 app/graph_retriever.py   entitas di pertanyaan -> fakta graf [G]
+app/guard.py             cek pertanyaan dan jawaban (prompt injection), cek nomor sitasi
 app/rag_chain.py         RAG tutor asli (baseline)
-app/rag_chain_v2.py      retrieval + graf -> gate -> prompt bersitasi -> Qwen, streaming
+app/rag_chain_v2.py      cek pertanyaan -> retrieval + graf -> gate -> prompt bersitasi -> Qwen -> cek jawaban dan sitasi
 server.py, web/          UI FastAPI
 ```
 

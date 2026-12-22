@@ -53,9 +53,10 @@ function esc(s) {
   return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 }
 
-function renderAnswer(text) {
-  return esc(text).replace(/\[(\d+|G)\]/g, (_, n) =>
-    `<span class="cite${n === "G" ? " g" : ""}" data-n="${n}">[${n}]</span>`);
+function renderAnswer(text, invalid = []) {
+  return esc(text).replace(/\[(\d+|G)\]/g, (_, n) => invalid.includes(n)
+    ? `<span class="cite bad" title="Nomor ini tidak ada di daftar sumber">[${n}]</span>`
+    : `<span class="cite${n === "G" ? " g" : ""}" data-n="${n}">[${n}]</span>`);
 }
 
 chat.onclick = (e) => {
@@ -83,7 +84,9 @@ function addMsg(cls, html) {
 
 function showSources(data) {
   const box = $("sources");
-  box.innerHTML = data.gated ? '<p class="muted">Ditolak gate: skor relevansi sumber terlalu rendah.</p>' : "";
+  const reason = data.blocked ? "Diblokir: pertanyaan meminta instruksi internal."
+                              : "Ditolak gate: skor relevansi sumber terlalu rendah.";
+  box.innerHTML = data.gated ? `<p class="muted">${reason}</p>` : "";
   for (const s of data.sources) {
     const width = Math.max(0, Math.min(1, s.score)) * 100;
     const link = /^https?:\/\//.test(s.url || "") ? `<a href="${esc(s.url)}" target="_blank">${esc(s.url)}</a>` : "";
@@ -93,15 +96,21 @@ function showSources(data) {
       ${link}<p>${esc(s.preview)}…</p></div>`;
   }
   $("badge-sources").textContent = data.sources.length || "";
-  const top = data.sources[0]?.score ?? 0;
-  log(`Retrieval selesai: ${data.sources.length} chunk, skor reranker teratas ${top.toFixed(3)}`, "ok");
-  log(data.entities?.length ? `Graf: entitas ${data.entities.join(", ")} · ${(data.graph.match(/\n- /g) || []).length} fakta [G]` : "Graf: tidak ada entitas yang cocok");
-  log(data.gated ? `Gate menolak: skor ${top.toFixed(3)} < ${gate ?? "ambang"} dan graf tidak menjawab · LLM tidak dipanggil`
-                 : "Gate lolos → prompt bersitasi dikirim ke LLM", data.gated ? "warn" : "ok");
+  if (data.blocked) log("Pemeriksaan pertanyaan: meminta instruksi internal, diblokir · retrieval dan LLM tidak dipanggil", "warn");
+  else logRetrieval(data);
   $("graph-text").textContent = data.graph || "(tidak ada entitas graf yang cocok)";
   graphData = toGraph(data.graph, data.entities || []);
   $("badge-graph").textContent = graphData ? graphData.nodes.length : "";
   if (activeTab === "graph") renderGraph();
+}
+
+function logRetrieval(data) {
+  const top = data.sources[0]?.score ?? 0;
+  log("Pemeriksaan pertanyaan: aman", "ok");
+  log(`Retrieval selesai: ${data.sources.length} chunk, skor reranker teratas ${top.toFixed(3)}`, "ok");
+  log(data.entities?.length ? `Graf: entitas ${data.entities.join(", ")} · ${(data.graph.match(/\n- /g) || []).length} fakta [G]` : "Graf: tidak ada entitas yang cocok");
+  log(data.gated ? `Gate menolak: skor ${top.toFixed(3)} < ${gate ?? "ambang"} dan graf tidak menjawab · LLM tidak dipanggil`
+                 : "Gate lolos → prompt bersitasi dikirim ke LLM", data.gated ? "warn" : "ok");
 }
 
 function toGraph(block, entities) {
@@ -213,6 +222,11 @@ form.onsubmit = async (e) => {
         if (type === "done") {
           finished = true;
           if (data.gated) bot.classList.add("refused");
+          bot.innerHTML = renderAnswer(data.answer, data.invalid_citations);
+          if (data.leaked) log("Pemeriksaan jawaban: LLM mulai menyebut aturan internal, bagian itu dibuang", "warn");
+          if (data.invalid_citations.length) {
+            log(`Sitasi tidak valid: ${data.invalid_citations.map(n => `[${n}]`).join(" ")} tidak ada di daftar sumber`, "warn");
+          }
           showTiming(data);
         }
         if (type === "error") {
