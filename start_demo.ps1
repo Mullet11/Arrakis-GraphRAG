@@ -1,7 +1,6 @@
-# Demo UAS: pastikan Ollama jalan, lalu nyalakan server web dan buka browser
 $Host.UI.RawUI.WindowTitle = "Arrakis RAG - server"
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
-$env:HF_HUB_OFFLINE = "1"          # tidak menghubungi internet saat demo
+$env:HF_HUB_OFFLINE = "1"
 $env:TRANSFORMERS_OFFLINE = "1"
 Set-Location $PSScriptRoot
 & "E:\Semester 5\AI\Praktik-RAG\venv\Scripts\Activate.ps1"

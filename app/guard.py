@@ -46,7 +46,6 @@ def leaks_instructions(answer: str) -> bool:
 
 
 def before_leak(answer: str) -> str:
-    """Paragraf pertama sebelum bocoran, atau kosong bila bocorannya ada di paragraf itu."""
     paragraph, separator, _ = answer[:INSTRUCTION_LEAK.search(answer).start()].partition("\n\n")
     return paragraph.strip() if separator else ""
 

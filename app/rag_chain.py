@@ -41,7 +41,6 @@ def create_rag_chain(vector_db, return_context: bool = False, retriever=None):
 
         answer = llm.invoke(messages).content
         if return_context:
-            # dipakai oleh evaluasi RAGAS: butuh jawaban + konteks yang diambil
             return answer, docs
         return answer
 

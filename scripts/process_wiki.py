@@ -1,16 +1,3 @@
-"""Olah artikel Dune Wiki menjadi (a) chunk teks untuk indeks dan (b) graf pengetahuan.
-
-(a) data/processed/wiki.jsonl
-    wikitext -> teks bersih per bagian (heading); bagian non-kanon dibuang
-    ("In other media", "Behind the scenes", ...); chunk 1200/200 + header
-(b) data/graph/dune_kg.graphml  (NetworkX)
-    node  = artikel (tokoh, House, planet, organisasi, istilah) + ringkasan singkat
-    edge  = relasi dari infobox (mis. father, mother, spouse, homeworld, affiliation)
-            + tautan dari paragraf pembuka (relasi "mentions", bobot rendah)
-
-    python scripts/process_wiki.py
-"""
-
 import json
 import os
 import re
@@ -34,7 +21,6 @@ SKIP_SECTIONS = re.compile(
     r"in the .*(series|film|game)|dune encyclopedia|navigation|bibliography|quotes",
     re.I,
 )
-# parameter infobox yang bukan relasi
 SKIP_PARAMS = re.compile(r"image|caption|^name$|quote|imagewidth|size|color|colour|"
                          r"^birth$|^death$|^born$|^died$|tenure|^height|^weight|^eyes|^hair|portrayed|"
                          r"actor|voice|debut|^last$|first|appearance|novel|book|population|^job$|^polfac$", re.I)
@@ -84,7 +70,6 @@ ADAPT_TITLE_RE = re.compile(r"/|\b(miniseries|video game|film\)|screen adaptatio
 def main():
     pages = [json.loads(l) for l in Path("data/raw/wiki/pages.jsonl").read_text(encoding="utf-8").splitlines()
              if l.strip()]
-    # buang halaman adaptasi (film/miniseri/game) & subhalaman "X/..." -> bukan kanon novel
     pages = [p for p in pages if not ADAPT_TITLE_RE.search(p["title"])]
     print(f"Halaman wiki dipakai: {len(pages)}")
     titles = {p["title"] for p in pages}
@@ -124,7 +109,6 @@ def main():
                     out.write(json.dumps(rec, ensure_ascii=False) + "\n")
                     n_chunks += 1
 
-            # ---- graf ----
             lead_clean = re.sub(r"^\s*For (the )?adapt\w* .*?(disambiguation|miniseries|film)\)?\s*", "", lead_text)
             summary = re.split(r"(?<=[.!?])\s", lead_clean.replace("\n", " "))
             G.add_node(p["title"], summary=" ".join(summary[:2])[:400], url=p["url"],
@@ -136,11 +120,10 @@ def main():
                     key = str(prm.name).strip().lower().replace("_", " ")
                     if not prm.showkey or SKIP_PARAMS.search(key):
                         continue
-                    # alias/gelar dari infobox, untuk pencocokan nama di pertanyaan
                     if key in ("aliases", "alias", "other names", "nickname"):
                         extra = [clean(l).strip("* ").strip() for l in str(prm.value).splitlines()]
                         G.nodes[p["title"]]["aliases"] += "|" + "|".join(a for a in extra if 2 < len(a) < 40)
-                        continue  # alias bukan relasi
+                        continue
                     for line in str(prm.value).splitlines() or [str(prm.value)]:
                         targets = link_targets(mw.parse(line))
                         if not targets:
@@ -149,7 +132,7 @@ def main():
                         if key in FAMILY_KEYS:
                             m = re.search(r"\(([^()]+)\)\s*$", line.strip())
                             rel = m.group(1).strip().lower() if m else key
-                            targets = targets[:1]  # baris keluarga: 1 orang per baris
+                            targets = targets[:1]
                         for tgt in targets:
                             tgt = alias_to_title.get(tgt, tgt)
                             if tgt != p["title"] and not DATE_RE.match(tgt):
@@ -160,7 +143,6 @@ def main():
                 if tgt in titles and tgt != p["title"] and not G.has_edge(p["title"], tgt):
                     G.add_edge(p["title"], tgt, relation="mentions", weight=0.3)
 
-    # node tanpa artikel (target relasi saja) tetap disimpan dengan atribut kosong
     for n in G.nodes:
         for k in ("summary", "url", "aliases", "categories"):
             G.nodes[n].setdefault(k, "")

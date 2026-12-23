@@ -1,5 +1,3 @@
-"""Retriever v2. Mode: vector (FAISS), hybrid (BM25 + FAISS, RRF), rerank (hybrid + cross-encoder)."""
-
 import re
 
 from rank_bm25 import BM25Okapi
@@ -34,8 +32,6 @@ class BM25Search:
 
 
 class HybridSearch:
-    """BM25 + FAISS digabung dengan Reciprocal Rank Fusion (Cormack dkk., 2009)."""
-
     def __init__(self, vector_db, chunks, k_each: int = 20):
         self.vector_db = vector_db
         self.bm25 = BM25Search(chunks)
@@ -57,10 +53,8 @@ class HybridSearch:
 
 
 class HybridRerankSearch:
-    """Hybrid untuk recall, lalu cross-encoder untuk presisi. Skornya (0..1) dipakai gate."""
-
     def __init__(self, vector_db, chunks, model: str, n_candidates: int = 15,
-                 device: str = "cpu", max_length: int = 512, k_each: int = 20):
+                    device: str = "cpu", max_length: int = 512, k_each: int = 20):
         from sentence_transformers import CrossEncoder
 
         self.hybrid = HybridSearch(vector_db, chunks, k_each=k_each)

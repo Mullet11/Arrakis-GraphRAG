@@ -1,11 +1,3 @@
-"""Nilai keluaran RAG dengan RAGAS (Es dkk., EACL 2024). Juri: Gemini lewat API kompatibel OpenAI.
-
-    $env:EVAL_DIR="eval/v2/final_uas3"; python scripts/ragas_eval.py
-
-Skor di-cache per folder (ragas_cache.json) supaya kuota gratis tidak terbuang saat diulang.
-context_relevance_paper memakai prompt asli paper; context_precision dan context_recall butuh jawaban acuan.
-"""
-
 import asyncio
 import csv
 import json
@@ -101,7 +93,7 @@ async def score(name: str, row: dict):
     for attempt in range(4):
         try:
             return round(await score_once(name, row), 4)
-        except Exception as e:  # kuota habis atau JSON rusak dari juri
+        except Exception as e:
             wait = 20 * (attempt + 1)
             print(f"  ! {row['id']}::{name}: {type(e).__name__}: {str(e)[:120]} -> ulang {wait}s")
             await asyncio.sleep(wait)

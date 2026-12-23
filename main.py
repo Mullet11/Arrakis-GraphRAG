@@ -33,7 +33,7 @@ def main():
         except EOFError:
             break
         if not sys.stdin.isatty():
-            print(question)  # tampilkan pertanyaan bila input dari file (demo/screenshot)
+            print(question)
         if question.lower() == "exit":
             break
 

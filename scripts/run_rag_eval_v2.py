@@ -1,11 +1,3 @@
-"""Evaluasi v2: validasi chunk (recall@k, MRR) dan jawaban + konteks untuk RAGAS.
-
-    python scripts/run_rag_eval_v2.py --questions eval/questions_uas.jsonl --graph --out final_uas3
-    python scripts/run_rag_eval_v2.py --mode hybrid --no-llm     # ablasi retrieval saja
-
-Hasil: eval/v2/<out>/rag_outputs.jsonl dan retrieval_metrics.csv
-"""
-
 import argparse
 import csv
 import json

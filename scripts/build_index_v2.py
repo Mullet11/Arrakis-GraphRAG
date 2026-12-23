@@ -1,12 +1,3 @@
-"""Bangun indeks v2: chunk novel (+ wiki) -> BGE-M3 -> FAISS.
-
-Jalankan saat Ollama tidak memakai GPU (`ollama stop qwen3.5:4b`) supaya BGE-M3 muat di VRAM 4 GB.
-
-    python scripts/build_index_v2.py                # novel + wiki, GPU
-    python scripts/build_index_v2.py --novels-only
-    python scripts/build_index_v2.py --cpu
-"""
-
 import argparse
 import os
 import sys

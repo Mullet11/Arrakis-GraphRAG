@@ -1,16 +1,3 @@
-"""Ambil artikel Dune Wiki (Fandom) lewat MediaWiki Action API.
-
-Cara kerja:
- 1. Mulai dari judul inti di config/wiki_seeds.txt
- 2. Ambil semua tautan dari artikel inti; artikel yang paling sering ditautkan
-    ikut diambil (sampai --max-pages)
- 3. Isi artikel (wikitext) + kategori diambil 50 judul per request, dengan jeda
- 4. Artikel yang kategorinya hanya Expanded Universe / film / game dibuang
-
-    python scripts/fetch_wiki.py --max-pages 400
-Hasil: data/raw/wiki/pages.jsonl (lisensi CC BY-SA, simpan atribusi URL)
-"""
-
 import argparse
 import json
 import re
@@ -26,7 +13,6 @@ API = "https://dune.fandom.com/api.php"
 HEADERS = {"User-Agent": "ArrakisRAG-student-project/1.0 (educational, low volume)"}
 DELAY = 1.0
 
-# kategori yang menandakan non-kanon Frank Herbert (Expanded Universe, adaptasi)
 NONCANON = re.compile(
     r"expanded|legends of dune|prelude to dune|heroes of dune|great schools|caladan trilogy|"
     r"hunters of dune|sandworms of dune|paul of dune|winds of dune|sisterhood of dune|"

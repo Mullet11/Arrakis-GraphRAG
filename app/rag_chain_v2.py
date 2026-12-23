@@ -48,7 +48,6 @@ def source_label(doc) -> str:
 
 
 def without_think(pieces):
-    """Buang blok <think>...</think> bila Qwen tetap 'berpikir'."""
     thinking = False
     for piece in pieces:
         if "<think>" in piece:
@@ -68,7 +67,7 @@ class RAGv2:
         self.graph = graph
         self.top_k = C.TOP_K_V2
         self.gate_threshold = C.GATE_THRESHOLD
-        self.use_gate = hasattr(retriever, "reranker")  # gate hanya bermakna untuk skor reranker
+        self.use_gate = hasattr(retriever, "reranker")
         self.llm = ChatOpenAI(
             model=C.CHAT_MODEL,
             base_url=C.OPENAI_BASE_URL,
@@ -76,7 +75,7 @@ class RAGv2:
             temperature=0,
             max_tokens=C.LLM_MAX_TOKENS,
             timeout=C.LLM_TIMEOUT_S + 15,
-            extra_body={"reasoning_effort": "none"},  # matikan mode thinking supaya cepat
+            extra_body={"reasoning_effort": "none"},
         )
 
     def messages(self, question: str, docs, lang: str, graph_block: str):
@@ -89,7 +88,6 @@ class RAGv2:
         return [SystemMessage(system), HumanMessage(f"KONTEKS:\n{context}\n\nPERTANYAAN:\n{question}")]
 
     def stream(self, question: str):
-        """Event berurutan: ("sources", info), ("token", teks)..., ("done", info)."""
         start = time.time()
         lang = detect_lang(question)
         blocked = asks_for_instructions(question)
@@ -106,7 +104,7 @@ class RAGv2:
 
         sources = [
             {"n": i, "label": source_label(d), "score": round(s, 3), "url": d.metadata.get("url"),
-             "preview": d.page_content.split("\n", 1)[-1][:300]}
+                "preview": d.page_content.split("\n", 1)[-1][:300]}
             for i, (d, s) in enumerate(zip(docs, scores), start=1)
         ]
         yield "sources", {

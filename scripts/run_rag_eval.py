@@ -1,16 +1,3 @@
-"""
-Langkah 1 evaluasi: jalankan RAG tutor (Qwen3.5-2B lokal + FAISS) untuk setiap
-pertanyaan uji, simpan jawaban + konteks yang diambil, lalu hitung validasi
-chunk dari slide tutor: recall@k dan MRR.
-
-Sebuah chunk dianggap relevan bila memuat salah satu frasa bukti ("evidence")
-yang ditulis untuk pertanyaan tersebut.
-
-Pakai (server lokal harus sudah jalan):
-    python scripts/run_rag_eval.py
-Hasil: eval/rag_outputs.jsonl, eval/retrieval_metrics.csv
-"""
-
 import csv
 import json
 import sys
@@ -28,7 +15,7 @@ from app.vector_store import create_vector_store
 QUESTIONS = ROOT / "eval" / "questions.jsonl"
 OUT_JSONL = ROOT / "eval" / "rag_outputs.jsonl"
 OUT_RETR = ROOT / "eval" / "retrieval_metrics.csv"
-K_DEEP = 10  # untuk melihat apakah chunk relevan ada di luar top-3
+K_DEEP = 10
 
 
 def is_relevant(text: str, evidence: list[str]) -> bool:
@@ -56,7 +43,6 @@ def main():
         latency = time.time() - t0
         print(f"  -> {answer[:200]}  ({latency:.1f}s)")
 
-        # retrieval metrics (recall@k, MRR) pada top-K_DEEP
         deep = [d for d, _ in retriever.search(q["question"], k=K_DEEP)]
         evidence = q.get("evidence", [])
         ranks = [i + 1 for i, d in enumerate(deep) if is_relevant(d.page_content, evidence)]

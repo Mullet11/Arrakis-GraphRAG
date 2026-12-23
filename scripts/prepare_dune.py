@@ -1,15 +1,3 @@
-"""
-Konversi 6 novel Dune (PDF) menjadi file .txt bersih di data/dune/.
-
-- PDF yang punya lapisan teks diambil langsung dengan pypdfium2.
-- PDF hasil scan (Dune Messiah, Children of Dune) di-OCR dengan RapidOCR.
-- Pembersihan: buang nomor halaman, header berulang, gabungkan baris yang
-  terpotong, perbaiki pemenggalan kata "-\n".
-
-Pakai:
-    python scripts/prepare_dune.py "E:\\Semester 5\\Kecerdasan Bisnis\\UAS\\buku"
-"""
-
 import re
 import sys
 from collections import Counter
@@ -41,7 +29,6 @@ def ocr_page(page) -> str:
     res = _ocr(img)
     if res is None or res.txts is None:
         return ""
-    # urutkan atas->bawah, kiri->kanan
     items = sorted(zip(res.boxes, res.txts), key=lambda b: (round(b[0][0][1] / 15), b[0][0][0]))
     return "\n".join(t for _, t in items)
 
@@ -71,7 +58,6 @@ def extract(pdf_path: Path, skip_scanned: bool = False):
 
 
 def clean(pages: list[str]) -> str:
-    # baris yang muncul di banyak halaman = header/footer
     first_lines = Counter()
     for p in pages:
         lines = [l.strip() for l in p.splitlines() if l.strip()]
@@ -91,10 +77,10 @@ def clean(pages: list[str]) -> str:
             out_lines.append(s)
 
     text = "\n".join(out_lines)
-    text = text.replace("\ufffe", "").replace("\u00ad", "")  # tanda pemenggalan PDF
-    text = re.sub(r"^Converted to.*?->MKM<-\s*", "", text)  # cap konversi
-    text = re.sub(r"(\w)-\n(\w)", r"\1\2", text)          # pemenggalan kata
-    text = re.sub(r"(?<![.!?\"'”:])\n(?!\n)", " ", text)    # gabungkan baris terpotong
+    text = text.replace("\ufffe", "").replace("\u00ad", "")
+    text = re.sub(r"^Converted to.*?->MKM<-\s*", "", text)
+    text = re.sub(r"(\w)-\n(\w)", r"\1\2", text)
+    text = re.sub(r"(?<![.!?\"'”:])\n(?!\n)", " ", text)
     text = re.sub(r"[ \t]+", " ", text)
     text = re.sub(r"\n{3,}", "\n\n", text)
     return text.strip() + "\n"

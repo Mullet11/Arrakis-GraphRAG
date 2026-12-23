@@ -8,7 +8,6 @@ from langchain_text_splitters import RecursiveCharacterTextSplitter
 
 
 def load_and_split_docs(path: str):
-    """v1 (baseline tutor): semua .txt/.md di folder, chunk 500/50."""
     p = Path(path)
     files = sorted(list(p.glob("*.txt")) + list(p.glob("*.md"))) if p.is_dir() else [p]
 
@@ -43,7 +42,6 @@ COVER_JUNK_RE = re.compile(r"BERKLEY|ISBN|\$\d|CANADA\)|Bestselling|Berkley Book
 
 
 def split_sections(lines: list[str], first_section: str = ""):
-    """Bagi novel menjadi (bagian, jenis, baris): Book One/Two/Three, Appendix, glosarium."""
     section, kind, buf = first_section, "novel", []
     out = []
     for line in lines:
@@ -83,7 +81,6 @@ def read_novel_lines(path: Path) -> list[str]:
 
 
 def load_dune_chunks(path: str = "data/dune", chunk_size: int = 1200, chunk_overlap: int = 200):
-    """v2 (UAS): chunk sadar struktur dengan header [Buku > Bagian]; 1 entri glosarium = 1 chunk."""
     splitter = RecursiveCharacterTextSplitter(
         chunk_size=chunk_size,
         chunk_overlap=chunk_overlap,

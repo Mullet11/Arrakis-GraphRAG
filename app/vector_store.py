@@ -8,7 +8,6 @@ from app import config as C
 
 
 def get_embeddings():
-    """v1 (baseline tutor): embedding dari server lokal OpenAI-compatible."""
     return OpenAIEmbeddings(
         model=C.EMBEDDING_MODEL,
         base_url=C.OPENAI_BASE_URL,
@@ -41,7 +40,7 @@ def get_bge_m3(device: str | None = None):
     model = emb._client
     model.max_seq_length = 512
     if device.startswith("cuda"):
-        model.half()  # fp16 supaya muat di VRAM 4 GB
+        model.half()
     return emb
 
 

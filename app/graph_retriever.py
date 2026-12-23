@@ -1,10 +1,3 @@
-"""Retrieval graf pengetahuan: versi ringan GraphRAG local search (Edge dkk., 2024) tanpa LLM.
-
-1. cari entitas yang disebut di pertanyaan (nama dan alias node)
-2. ambil relasi 1 hop, ditambah relasi keluarga 2 hop
-3. ubah menjadi kalimat fakta yang masuk ke prompt sebagai konteks [G]
-"""
-
 import re
 from pathlib import Path
 
@@ -27,7 +20,7 @@ STRONG = FAMILY | {
     "inventor", "location", "settlements",
 }
 FAMOUS_SURNAMES = {"Atreides", "Harkonnen", "Corrino", "Kynes", "Idaho", "Halleck", "Hawat", "Yueh",
-                   "Fenring", "Odrade"}
+                    "Fenring", "Odrade"}
 STOP_ALIASES = {"the", "duke", "lady", "lord", "emperor", "baron", "count", "house", "planet", "reverend mother"}
 
 ID_RELATIONS = {
@@ -45,7 +38,6 @@ def words_of(text: str) -> set:
 
 
 def question_words(question: str) -> set:
-    """Kata pertanyaan + padanan Inggrisnya ("kakek dari pihak ibu" -> grandfather, maternal)."""
     words = words_of(question)
     words |= {w[:-3] for w in words if w.endswith("nya") and len(w) > 5}
     side = "pihak" in words
@@ -109,7 +101,6 @@ class GraphRetriever:
         return found
 
     def facts(self, question: str, max_facts: int = 20):
-        """Kembalikan (entitas, baris fakta, relasi yang ditanyakan ketemu?)."""
         entities = self.find_entities(question)
         asked_words = question_words(question)
 
@@ -133,9 +124,8 @@ class GraphRetriever:
                     others.setdefault((u, rel, e), priority(rel) - 0.5)
 
         second_hop = [(v, rel2, v2) for _, _, v in direct for _, v2, rel2 in self.out_edges(v)
-                      if is_asked(rel2) and v2 not in entities and (v, rel2, v2) not in direct]
+                        if is_asked(rel2) and v2 not in entities and (v, rel2, v2) not in direct]
 
-        # relasi mirip tapi beda (mis. "grandmother" saat ditanya "grandfather") dibuang
         direct_words = set().union(*(words_of(rel) for _, rel, _ in direct))
         ranked = sorted(others, key=lambda t: -others[t])
 
@@ -146,7 +136,6 @@ class GraphRetriever:
         return entities, lines[:max_facts], bool(direct)
 
     def context_block(self, question: str):
-        """Kembalikan (entitas, teks konteks [G], relasi yang ditanyakan ketemu?)."""
         if not self.ok:
             return [], "", False
         entities, lines, answered = self.facts(question)

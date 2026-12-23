@@ -1,5 +1,3 @@
-"""Server web Arrakis RAG: python server.py lalu buka http://localhost:8000"""
-
 import json
 import os
 import sys
@@ -36,7 +34,6 @@ class ChatIn(BaseModel):
 @app.on_event("startup")
 def warmup():
     try:
-        # muat Qwen sebelum browser dibuka dan tahan di memori (default Ollama: dibuang setelah 5 menit)
         ollama = C.OPENAI_BASE_URL.removesuffix("/v1")
         requests.post(f"{ollama}/api/generate", json={"model": C.CHAT_MODEL, "keep_alive": -1}, timeout=300).raise_for_status()
         print("Model siap.")
